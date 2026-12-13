@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f3ea">
+<title>Ayşenur &amp; Batuhan | Davetiyemiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1f3a8a; --navy-deep:#1c3279; --navy-soft:#3b57a3;
+  --paper:#f8f3ea; --paper-2:#efe7d8; --line:#d9ccb4;
+  --env-back:#d8cdb9; --env-pocket:#efe7d8; --env-flap:#e4d9c4; --gold:#c4b28a;
+  --script:'Pinyon Script','Snell Roundhand',cursive;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--navy-deep);font-family:var(--serif);font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3{font-weight:500}
+
+/* ---------- ZARF ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;transition:opacity 1s ease,visibility 1s;padding:1rem}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-title{font-family:var(--script);font-size:clamp(2.4rem,9vw,3.6rem);color:var(--navy);text-align:center;line-height:1.1}
+.intro-sub{font-size:1.05rem;letter-spacing:.04em;color:var(--navy-soft);text-align:center;margin-top:.4rem}
+.env{position:relative;width:min(86vw,380px);aspect-ratio:4/3;perspective:1200px;filter:drop-shadow(0 14px 20px rgba(120,100,60,.22))}
+.env>*{position:absolute}
+.env .back{inset:0;background:var(--env-back);border-radius:6px}
+.env .card{left:28%;width:44%;top:8%;aspect-ratio:1135/1600;z-index:2;background:#fff;border-radius:2px;overflow:hidden;transform-origin:50% 100%;transition:transform 1.3s cubic-bezier(.3,.7,.2,1) .7s;box-shadow:0 2px 8px rgba(52,67,107,.18)}
+.env .card img{display:block;width:100%;height:100%;object-fit:cover}
+.env .pocket{inset:0;z-index:3;background:var(--env-pocket);clip-path:polygon(0 100%,0 0,50% 54%,100% 0,100% 100%);border-radius:6px}
+.env .flap{left:0;top:0;width:100%;height:60%;z-index:4;background:var(--env-flap);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .8s ease,z-index 0s .4s}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:68px;height:68px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#e3d6b4,var(--gold) 70%);color:var(--navy);font-family:var(--script);font-size:1.5rem;box-shadow:0 3px 8px rgba(120,100,60,.35);transition:opacity .3s,transform .3s}
+.seal:focus-visible,.btn:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.env.open .seal{opacity:0;pointer-events:none}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .card{transform:translateY(-30%) scale(1.7)}
+#intro .intro-head,#intro .hint{transition:opacity .6s}
+#intro.opening .intro-head,#intro.opening .hint{opacity:0}
+.hint{font-size:1.05rem;color:var(--navy-soft);letter-spacing:.05em}
+
+/* ---------- DAVETİYE ---------- */
+.invite{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;background:var(--paper-2)}
+.invite img{display:block;width:min(100%,560px);height:auto;box-shadow:0 16px 40px rgba(52,67,107,.16);border-radius:2px}
+.scroll-cue{text-align:center;color:var(--navy-soft);font-size:1rem;letter-spacing:.06em;padding:1.2rem 0 0}
+
+/* ---------- GERİ SAYIM ---------- */
+.count{background:var(--paper-2);color:var(--navy-deep);text-align:center;padding:5rem 1.2rem}
+.count h2{font-family:var(--script);font-size:clamp(2.2rem,8vw,3.4rem);margin-bottom:2rem;font-weight:400}
+.units{display:flex;justify-content:center;gap:clamp(.6rem,3vw,1.6rem);flex-wrap:wrap}
+.unit{min-width:4.6rem;padding:.9rem .5rem;border:1px solid var(--line);background:var(--paper)}
+.unit b{display:block;font-size:2.6rem;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.unit span{font-size:.95rem;letter-spacing:.12em}
+.when{margin-top:1.8rem;font-size:1.2rem}
+
+/* ---------- KONUM ---------- */
+.place{padding:5rem 1.2rem;text-align:center;max-width:640px;margin:0 auto}
+.place h2{font-family:var(--script);font-size:clamp(2.4rem,9vw,3.6rem);color:var(--navy);font-weight:400;margin-bottom:1.4rem}
+.place .date{font-size:1.9rem;font-weight:500}
+.place .time{font-size:1.3rem;margin-bottom:1.6rem}
+.place .venue{font-size:1.5rem;font-weight:600}
+.place .addr{margin:.2rem 0 2rem}
+.btn{display:inline-block;padding:.8rem 2rem;border:1.5px solid var(--line);background:var(--paper-2);color:var(--navy);text-decoration:none;font-size:1.1rem;letter-spacing:.08em;transition:background .2s,color .2s}
+.btn:hover{background:var(--line)}
+
+footer{border-top:1px solid var(--paper-2);text-align:center;padding:3rem 1rem 3.5rem;font-family:var(--script);font-size:2.6rem;color:var(--navy)}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="locked">
+
+<!-- Zarf açılışı -->
+<section id="intro" aria-label="Davetiye zarfı">
+  <div class="intro-head" style="text-align:center">
+    <h1 class="intro-title">Ayşenur &amp; Batuhan</h1>
+    <p class="intro-sub">Size özel bir davetiyemiz var</p>
+  </div>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="card"><img src="davetiye.jpg" alt=""></div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <div class="seal" aria-hidden="true">A&amp;B</div>
+  </div>
+</section>
+
+<!-- Davetiye (görsel) -->
+<main>
+  <section class="invite">
+    <div>
+      <img src="davetiye.jpg" alt="Ayşenur ve Batuhan nişan davetiyesi: 10 Ocak 2027 Pazar saat 13.00, Gizemli Davet Evi 2, Bağcılar / İstanbul">
+      <p class="scroll-cue">Aşağı kaydırın ↓</p>
+    </div>
+  </section>
+
+  <!-- Geri sayım -->
+  <section class="count" aria-labelledby="count-title">
+    <h2 id="count-title">Düğünümüze Ne Kadar Kaldı?</h2>
+    <div class="units" role="timer" aria-live="off">
+      <div class="unit"><b id="d">00</b><span>GÜN</span></div>
+      <div class="unit"><b id="h">00</b><span>SAAT</span></div>
+      <div class="unit"><b id="m">00</b><span>DAKİKA</span></div>
+      <div class="unit"><b id="s">00</b><span>SANİYE</span></div>
+    </div>
+    <p class="when">10 Ocak 2027 Pazar, saat 13.00</p>
+  </section>
+
+  <!-- Konum -->
+  <section class="place" aria-labelledby="place-title">
+    <h2 id="place-title">Düğünümüz</h2>
+    <p class="date">10 Ocak 2027</p>
+    <p class="time">Saat 13.00</p>
+    <p class="venue">Gizemli Davet Evi 2</p>
+    <p class="addr">Göztepe Mahallesi, Maslak Caddesi, No: 71/D<br>Bağcılar / İstanbul</p>
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://www.google.com/maps/search/?api=1&amp;query=Gizemli+Davet+Evi+2+Maslak+Caddesi+71%2FD+Ba%C4%9Fc%C4%B1lar+%C4%B0stanbul">KONUMA GİT ↗</a>
+  </section>
+</main>
+
+<footer>Ayşenur &amp; Batuhan</footer>
+
+<script>
+(function(){
+  var env=document.getElementById('env'),
+      intro=document.getElementById('intro'),
+      opened=false;
+
+  function openEnvelope(){
+    if(opened) return; opened=true;
+    env.classList.add('open');intro.classList.add('opening');
+    setTimeout(function(){
+      intro.classList.add('gone');
+      document.body.classList.remove('locked');
+      window.scrollTo(0,0);
+    },3200);
+  }
+  setTimeout(openEnvelope,1300);
+
+  // 10 Ocak 2027, 13:00 (İstanbul, UTC+3)
+  var target=new Date('2027-01-10T13:00:00+03:00').getTime();
+  var el={d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var diff=Math.max(0,target-Date.now()), sec=Math.floor(diff/1000);
+    el.d.textContent=pad(Math.floor(sec/86400));
+    el.h.textContent=pad(Math.floor(sec%86400/3600));
+    el.m.textContent=pad(Math.floor(sec%3600/60));
+    el.s.textContent=pad(sec%60);
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
